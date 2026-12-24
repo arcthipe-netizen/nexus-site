@@ -9,9 +9,9 @@ O site não tem login nem formulários. Os botões levam para a plataforma (`nex
 | Administração e Acesso da equipe | `/` (login da equipe) |
 | Portal do Cliente | `/cliente` |
 | Criar conta | `/criar-conta` |
-| Matrix e Solicitar plano | `/matrix` e `/matrix#contato` |
+| Página de cada produto | `/studio`, `/matrix`, `/pulse`, `/imobi`, `/public` e `/capital` |
 
-Os links internos (`#produtos`, `#obras`, `#assinaturas` e `#topo`) ficam na própria página.
+Os links internos (`#produtos`, `#obras` e `#topo`) ficam na própria página. Os cartões de produto abrem a aba dele em `#obras` (`?produto=studio#obras`); sem JavaScript, abre a primeira aba.
 
 ## Estrutura
 
@@ -22,12 +22,13 @@ assets/fontes/          Inter e Sora, com as licenças
 assets/js/config.js     endereço da plataforma e configuração do Google
 assets/js/google.js     motores de conexão com o Google (desligados)
 assets/js/site.js       aplica o endereço da plataforma e mede os cliques
+assets/js/vitrine.js    abas dos produtos (cópia do vitrine.js compilado da plataforma)
 ```
 
 ## Rodar localmente
 
 ```bash
-cd /nexus/site-nexus
+cd C:\Nexus\nexus-site
 python3 -m http.server 8090 --bind 127.0.0.1
 ```
 
@@ -37,7 +38,7 @@ Abra http://127.0.0.1:8090. O `index.html` também abre direto do disco.
 
 Toda a configuração fica em `assets/js/config.js`:
 
-- `plataformaUrl`: endereço da plataforma, sem barra no fim. O padrão é `http://127.0.0.1:8008`. Em produção, troque também os `href` do `index.html`, que valem quando o JavaScript está desligado.
+- `plataformaUrl`: endereço da plataforma, sem barra no fim. O padrão é `http://127.0.0.1:8007`. Em produção, troque também os `href` do `index.html`, que valem quando o JavaScript está desligado.
 - `google`: veja abaixo.
 
 O `config.js` é público. Não coloque senhas nem chaves secretas nele.
