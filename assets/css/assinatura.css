@@ -1,0 +1,253 @@
+/*
+ * Planos, compra e "Minha assinatura". Usa os tokens e componentes de nexus.css (cópia da
+ * plataforma); aqui ficam só os arranjos próprios destas páginas.
+ */
+
+/* Planos na home */
+.planos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--e3);
+  margin-top: var(--e4);
+}
+.plano__preco {
+  color: var(--color-azul);
+  font-size: var(--t-grande);
+  font-weight: bold;
+}
+.plano__preco .plano__a-partir {
+  display: block;
+}
+.plano__preco small {
+  color: var(--color-texto-suave);
+  font-size: var(--t-pequeno);
+  font-weight: normal;
+}
+.plano__preco:empty {
+  display: none;
+}
+
+/* Páginas de compra */
+.compra {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  align-items: start;
+  gap: var(--e3);
+}
+@media (max-width: 860px) {
+  .compra {
+    grid-template-columns: 1fr;
+  }
+}
+.compra h1 {
+  margin-bottom: var(--e1);
+}
+.compra .cartao > * + *,
+.compra [data-passo] > * + *,
+[data-pagamento] > * + *,
+.formulario > [data-pagamento] {
+  margin-top: var(--e2);
+}
+:is(.compra, [data-painel], [data-pedir-link]) h2 {
+  font-size: var(--t-medio);
+}
+.compra h1,
+.formulario > h1 {
+  font-size: var(--t-grande);
+}
+
+.etapas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1) var(--e3);
+  counter-reset: etapa;
+  color: var(--color-texto-suave);
+  font-size: var(--t-pequeno);
+}
+.etapas li {
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+  counter-increment: etapa;
+}
+.etapas li::before {
+  content: counter(etapa);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--color-linha-campo);
+  border-radius: 50%;
+}
+.etapas li[aria-current="step"] {
+  color: var(--color-azul);
+  font-weight: bold;
+}
+.etapas li[aria-current="step"]::before,
+.etapas li.feita::before {
+  border-color: var(--color-azul);
+  background: var(--color-azul);
+  color: var(--color-texto-inverso);
+}
+
+/* Botões de escolha (plano, tipo de pessoa, forma de pagamento) */
+.escolhas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--e2);
+}
+.escolha {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: var(--e2);
+  border: 1px solid var(--color-linha-campo);
+  border-radius: var(--raio);
+  background: var(--color-superficie);
+  font-size: var(--t-pequeno);
+  cursor: pointer;
+}
+.escolha strong {
+  color: var(--color-azul);
+  font-size: var(--t-base);
+}
+.escolha input {
+  position: absolute;
+  opacity: 0;
+}
+.escolha:has(input:checked) {
+  border: 2px solid var(--color-azul);
+  padding: calc(var(--e2) - 1px);
+}
+.escolha:has(input:focus-visible) {
+  outline: var(--foco);
+  outline-offset: 2px;
+}
+
+.modulos {
+  display: grid;
+  gap: var(--e1);
+  padding: var(--e2);
+  border: 1px solid var(--color-linha);
+  border-radius: var(--raio);
+}
+.modulos legend {
+  padding-inline: 4px;
+  color: var(--color-azul);
+  font-size: var(--t-pequeno);
+  font-weight: bold;
+}
+.marcar {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e1);
+  font-size: var(--t-pequeno);
+}
+.marcar input {
+  margin-top: 3px;
+}
+
+/* Resumo da compra */
+.resumo {
+  position: sticky;
+  top: var(--e3);
+}
+.resumo__linha {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e2);
+  font-size: var(--t-pequeno);
+}
+.resumo__linha + .resumo__linha {
+  margin-top: var(--e1);
+}
+.resumo__total {
+  padding-top: var(--e2);
+  border-top: 1px solid var(--color-linha);
+  color: var(--color-azul);
+  font-size: var(--t-base);
+  font-weight: bold;
+}
+
+/* Pix */
+.pix {
+  display: grid;
+  justify-items: center;
+  gap: var(--e2);
+  text-align: center;
+}
+.pix img {
+  width: min(240px, 100%);
+  aspect-ratio: 1;
+  border: 1px solid var(--color-linha);
+  border-radius: var(--raio);
+}
+.pix textarea {
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-linha-campo);
+  border-radius: var(--raio);
+  font: var(--t-pequeno) / 1.4 monospace;
+  resize: none;
+  word-break: break-all;
+}
+.aguardando::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border: 2px solid var(--color-azul);
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -1px;
+  animation: girar 1s linear infinite;
+}
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aguardando::before {
+    animation: none;
+  }
+}
+
+.sucesso {
+  display: grid;
+  justify-items: center;
+  gap: var(--e2);
+  text-align: center;
+}
+.sucesso__marca {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-pulse);
+  color: #fff;
+  font-size: 28px;
+}
+
+.tabela-rolagem {
+  overflow-x: auto;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* Minha assinatura: cada cartão com a própria altura */
+[data-painel] {
+  display: grid;
+  gap: var(--e3);
+}
+[data-painel] .grade {
+  align-items: start;
+}
+[data-painel] .formulario,
+[data-pedir-link] {
+  align-content: start;
+}

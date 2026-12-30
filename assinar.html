@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXUS · Assinar</title>
+  <meta name="description" content="Assine o NEXUS: escolha o plano e pague a primeira mensalidade no cartão ou no Pix Automático.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="assets/css/nexus.css">
+  <link rel="stylesheet" href="assets/css/assinatura.css">
+  <link rel="icon" href="data:,">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/google.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/assinatura-api.js" defer></script>
+  <script src="assets/js/pagamento.js" defer></script>
+  <script src="assets/js/assinar.js" defer></script>
+</head>
+<body>
+<div class="vitrine">
+<header class="vitrine__topo">
+  <a class="marca marca--inversa" href="index.html">NEXUS</a>
+  <nav aria-label="Principal">
+    <a href="index.html#planos">Planos</a>
+    <a href="assinatura.html">Minha assinatura</a>
+  </nav>
+</header>
+
+<main class="faixa">
+  <div class="conteudo compra">
+    <div class="cartao">
+      <h1>Assinar o NEXUS</h1>
+      <ol class="etapas" aria-label="Etapas da assinatura">
+        <li aria-current="step">Plano</li>
+        <li>Seus dados</li>
+        <li>Pagamento</li>
+        <li>Pronto</li>
+      </ol>
+
+      <noscript>
+        <p class="aviso aviso--erro">A assinatura pelo site precisa do JavaScript ligado no navegador.</p>
+      </noscript>
+      <p class="aviso" data-indisponivel hidden>A assinatura pelo site está indisponível no momento. Tente de novo mais tarde.</p>
+
+      <form class="formulario" data-passo="1" novalidate>
+        <h2>Escolha o plano</h2>
+        <fieldset class="escolhas">
+          <legend class="sr-only">Plano</legend>
+          <label class="escolha"><input type="radio" name="plano" value="basico">
+            <strong>Básico</strong><span>Empreendimentos, Compras, Financeiro, Comercial e Obras essenciais</span><span data-preco="basico"></span></label>
+          <label class="escolha"><input type="radio" name="plano" value="modulos">
+            <strong>Básico + módulos</strong><span>O Básico com só as áreas de que você precisa</span><span data-preco="modulos"></span></label>
+          <label class="escolha"><input type="radio" name="plano" value="completo" checked>
+            <strong>Completo</strong><span>Todas as áreas da gestão de obras</span><span data-preco="completo"></span></label>
+        </fieldset>
+        <fieldset class="modulos" data-modulos hidden>
+          <legend>Módulos (escolha pelo menos um)</legend>
+        </fieldset>
+        <div class="aviso aviso--erro" role="alert" tabindex="-1" hidden></div>
+        <div class="acoes"><button class="botao" type="submit">Continuar</button></div>
+      </form>
+
+      <form class="formulario" data-passo="2" novalidate hidden>
+        <h2>Seus dados</h2>
+        <fieldset class="escolhas">
+          <legend class="sr-only">Quem assina</legend>
+          <label class="escolha"><input type="radio" name="tipo_pessoa" value="PJ" checked><strong>Empresa</strong><span>Com CNPJ</span></label>
+          <label class="escolha"><input type="radio" name="tipo_pessoa" value="PF"><strong>Pessoa</strong><span>Com CPF</span></label>
+        </fieldset>
+        <div class="campos">
+          <label class="campo"><span data-rotulo-documento>CNPJ</span><input name="documento" inputmode="numeric" maxlength="18" required></label>
+          <label class="campo"><span data-rotulo-nome>Razão social</span><input name="nome" autocomplete="organization" maxlength="200" required></label>
+          <label class="campo" data-responsavel>Responsável pela assinatura<input name="responsavel" autocomplete="name" maxlength="200"></label>
+          <label class="campo">E-mail<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label class="campo">Celular<input name="celular" type="tel" autocomplete="tel" maxlength="20" required></label>
+          <label class="campo">CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" required></label>
+          <label class="campo">Número do endereço<input name="numero_endereco" maxlength="10" placeholder="S/N"></label>
+        </div>
+        <label class="marcar"><input type="checkbox" name="aceite_termos" required> Li e aceito os termos de uso e a política de privacidade do NEXUS.</label>
+        <div class="aviso aviso--erro" role="alert" tabindex="-1" hidden></div>
+        <div class="acoes">
+          <button class="botao botao--secundario" type="button" data-voltar="1">Voltar</button>
+          <button class="botao" type="submit">Continuar para o pagamento</button>
+        </div>
+      </form>
+
+      <section data-passo="3" hidden>
+        <h2>Forma de pagamento</h2>
+        <p class="suave">A 1ª mensalidade é paga agora. As próximas são cobradas todo mês, no mesmo dia e na mesma forma.</p>
+        <div data-pagamento></div>
+      </section>
+
+      <section class="sucesso" data-passo="4" hidden>
+        <span class="sucesso__marca" aria-hidden="true">✓</span>
+        <h2 tabindex="-1">Assinatura confirmada</h2>
+        <p>Enviamos a confirmação para <strong data-email></strong>. A equipe NEXUS vai entrar em contato para liberar o ambiente da sua construtora.</p>
+        <p class="suave">Para ver as faturas, trocar a forma de pagamento ou cancelar, use <a href="assinatura.html">Minha assinatura</a>.</p>
+      </section>
+    </div>
+
+    <aside class="cartao resumo" aria-label="Resumo">
+      <h2>Resumo</h2>
+      <div data-resumo></div>
+      <div class="resumo__linha resumo__total"><span>Mensalidade</span><span data-total>—</span></div>
+      <p class="suave"><small>Cobrada hoje e, depois, todo mês no mesmo dia. Cancele quando quiser, sem multa: o acesso vale até o fim do mês pago.</small></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="vitrine__rodape">
+  <div class="conteudo">
+    <div>
+      <span class="marca marca--inversa">NEXUS</span>
+      <p>Tecnologia · Pessoas · Futuro</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <a href="index.html">Início</a>
+      <a href="assinatura.html">Minha assinatura</a>
+    </nav>
+  </div>
+</footer>
+<div class="cores"></div>
+</div>
+</body>
+</html>

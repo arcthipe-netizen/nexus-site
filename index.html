@@ -9,11 +9,14 @@
        Se preferir a verificação estática, troque o token abaixo e descomente:
   <meta name="google-site-verification" content="TOKEN"> -->
   <link rel="stylesheet" href="assets/css/nexus.css">
+  <link rel="stylesheet" href="assets/css/assinatura.css">
   <link rel="icon" href="data:,">
   <script src="assets/js/config.js"></script>
   <script src="assets/js/google.js" defer></script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/vitrine.js" defer></script>
+  <script src="assets/js/assinatura-api.js" defer></script>
+  <script src="assets/js/planos.js" defer></script>
 </head>
 <body>
 <div class="vitrine" id="topo">
@@ -22,6 +25,7 @@
   <nav aria-label="Principal">
 <a href="#produtos">Produtos</a>
 <a href="#obras">Conheça nossos produtos</a>
+<a href="#planos">Planos</a>
 </nav>
   <a class="botao botao--inverso vitrine__equipe" href="http://127.0.0.1:8007/" data-plataforma="/" data-evento="acesso_equipe">Administração</a>
   <a class="botao botao--destaque" href="http://127.0.0.1:8007/cliente" data-plataforma="/cliente" data-evento="portal_cliente">Portal do Cliente</a>
@@ -409,13 +413,46 @@
   </fieldset>
 </section>
 
+  <section id="planos" class="faixa faixa--clara">
+    <div class="conteudo">
+      <div class="introducao introducao--centro">
+        <p class="etiqueta">Planos</p>
+        <h2>Escolha o plano da sua construtora</h2>
+        <p class="suave">Mensalidade fixa, sem cobrança por usuário. Pague no cartão ou no Pix Automático e cancele quando quiser.</p>
+      </div>
+      <div class="planos">
+        <article class="cartao plano">
+          <h3>Básico</h3>
+          <p class="suave">Para organizar a rotina da obra e da empresa.</p>
+          <p class="plano__preco" data-preco="basico"></p>
+          <ul><li>Empreendimentos</li><li>Compras</li><li>Financeiro</li><li>Comercial essencial</li><li>Obras essencial</li></ul>
+          <a class="botao botao--secundario" href="assinar.html?plano=basico" data-evento="assinar_basico">Assinar o Básico</a>
+        </article>
+        <article class="cartao plano">
+          <h3>Básico + módulos</h3>
+          <p class="suave">Para acrescentar só as áreas de que você precisa.</p>
+          <p class="plano__preco" data-preco="modulos"></p>
+          <ul><li>Tudo do Básico</li><li>Um ou mais módulos: Planejamento, Obras avançado, Comercial avançado ou Jurídico</li></ul>
+          <a class="botao botao--secundario" href="assinar.html?plano=modulos" data-evento="assinar_modulos">Montar o plano</a>
+        </article>
+        <article class="cartao plano plano--destaque">
+          <h3>Completo</h3>
+          <p class="suave">Para integrar todas as áreas da gestão de obras.</p>
+          <p class="plano__preco" data-preco="completo"></p>
+          <ul><li>Tudo do Básico</li><li>Planejamento</li><li>Obras avançado</li><li>Comercial avançado</li><li>Jurídico</li></ul>
+          <a class="botao" href="assinar.html?plano=completo" data-evento="assinar_completo">Assinar o Completo</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="faixa faixa--chamada">
     <div class="conteudo chamada">
       <div>
         <h2>Já escolheu o seu plano?</h2>
-        <p>Entre no Portal do Cliente para fazer o pedido e acompanhar a confirmação.</p>
+        <p>Assine pelo site: a 1ª mensalidade é paga na hora, no cartão ou no Pix, e a equipe NEXUS libera o ambiente da sua construtora.</p>
       </div>
-      <a class="botao" href="http://127.0.0.1:8007/criar-conta" data-plataforma="/criar-conta" data-evento="criar_conta">Criar conta</a>
+      <a class="botao" href="assinar.html" data-evento="assinar">Assinar o NEXUS</a>
     </div>
   </section>
 </main>
@@ -429,6 +466,8 @@
     <nav aria-label="Rodapé">
 <a href="#produtos">Produtos</a>
 <a href="#obras">Conheça nossos produtos</a>
+<a href="#planos">Planos</a>
+<a href="assinatura.html" data-evento="minha_assinatura">Minha assinatura</a>
 <a href="http://127.0.0.1:8007/" data-plataforma="/" data-evento="acesso_equipe">Acesso da equipe</a></nav>
   </div>
 </footer>

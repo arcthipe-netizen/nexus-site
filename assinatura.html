@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXUS · Minha assinatura</title>
+  <meta name="description" content="Veja as faturas, troque a forma de pagamento ou cancele a sua assinatura do NEXUS.">
+  <meta name="robots" content="noindex">
+  <!-- O link de acesso leva o token no fragmento (#token=), que não vai a servidor nem a outro site -->
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="assets/css/nexus.css">
+  <link rel="stylesheet" href="assets/css/assinatura.css">
+  <link rel="icon" href="data:,">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/google.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/assinatura-api.js" defer></script>
+  <script src="assets/js/pagamento.js" defer></script>
+  <script src="assets/js/assinatura.js" defer></script>
+</head>
+<body>
+<div class="vitrine">
+<header class="vitrine__topo">
+  <a class="marca marca--inversa" href="index.html">NEXUS</a>
+  <nav aria-label="Principal">
+    <a href="index.html#planos">Planos</a>
+    <a href="assinar.html">Assinar</a>
+  </nav>
+</header>
+
+<main class="faixa">
+  <div class="conteudo formulario">
+    <h1>Minha assinatura</h1>
+    <noscript>
+      <p class="aviso aviso--erro">Esta página precisa do JavaScript ligado no navegador.</p>
+    </noscript>
+
+    <form class="cartao formulario" data-pedir-link novalidate hidden>
+      <h2>Receber o link de acesso</h2>
+      <p class="suave">Informe o e-mail usado na assinatura. Enviamos um link que vale por 1 hora.</p>
+      <label class="campo">E-mail da assinatura<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <div class="aviso aviso--erro" role="alert" tabindex="-1" hidden></div>
+      <p class="aviso" role="status" data-link-enviado hidden>Se houver uma assinatura com este e-mail, enviamos o link. Confira também a caixa de spam.</p>
+      <div class="acoes"><button class="botao" type="submit">Enviar link</button></div>
+    </form>
+
+    <div data-painel hidden>
+      <div class="grade">
+        <section class="cartao formulario">
+          <h2><span data-nome></span> <span class="selo" data-selo></span></h2>
+          <dl class="dados">
+            <div><dt>Plano</dt><dd data-plano></dd></div>
+            <div><dt>Mensalidade</dt><dd data-valor></dd></div>
+            <div><dt>Próxima mensalidade</dt><dd data-proxima></dd></div>
+            <div><dt>Forma de pagamento</dt><dd data-forma></dd></div>
+          </dl>
+          <p class="aviso" data-alerta hidden></p>
+          <div class="aviso aviso--erro" role="alert" tabindex="-1" hidden data-erro-acoes></div>
+          <div class="acoes" data-acoes>
+            <button class="botao" type="button" data-regularizar hidden></button>
+            <button class="botao botao--secundario" type="button" data-trocar>Trocar a forma de pagamento</button>
+            <button class="botao botao--perigo" type="button" data-cancelar>Cancelar a assinatura</button>
+          </div>
+        </section>
+
+        <section class="cartao formulario" data-bloco-pagamento hidden>
+          <h2 data-titulo-pagamento tabindex="-1">Nova forma de pagamento</h2>
+          <div data-pagamento></div>
+        </section>
+      </div>
+
+      <section class="cartao formulario">
+        <h2>Faturas</h2>
+        <p class="suave" data-sem-faturas hidden>Nenhuma fatura ainda.</p>
+        <div class="tabela-rolagem">
+          <table class="tabela" data-faturas>
+            <thead><tr><th scope="col">Vencimento</th><th scope="col">Descrição</th><th scope="col">Valor</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Documento</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="vitrine__rodape">
+  <div class="conteudo">
+    <div>
+      <span class="marca marca--inversa">NEXUS</span>
+      <p>Tecnologia · Pessoas · Futuro</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <a href="index.html">Início</a>
+      <a href="assinar.html">Assinar</a>
+    </nav>
+  </div>
+</footer>
+<div class="cores"></div>
+</div>
+</body>
+</html>
