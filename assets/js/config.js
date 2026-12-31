@@ -7,7 +7,7 @@ var NEXUS_LOCAL = ["", "localhost", "127.0.0.1"].includes(location.hostname);
 window.NEXUS_CONFIG = Object.freeze({
   // Endereço da plataforma (login da equipe em "/", Portal do Cliente em "/cliente").
   // Sem barra no fim. O primeiro vale no computador de quem desenvolve; o segundo, no site publicado.
-  plataformaUrl: NEXUS_LOCAL ? "http://127.0.0.1:8008" : "https://app.suaobraia.com.br",
+  plataformaUrl: NEXUS_LOCAL ? "http://127.0.0.1:8008" : "https://plataforma.suaobraia.com.br",
 
   // Endereços dos documentos que o assinante aceita na compra. Vazio: o texto aparece sem link.
   // Preencha os dois antes de vender em produção.

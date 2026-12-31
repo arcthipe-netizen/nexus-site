@@ -56,7 +56,7 @@ Abra http://127.0.0.1:8090. O `index.html` também abre direto do disco.
 
 Toda a configuração fica em `assets/js/config.js`:
 
-- `plataformaUrl`: endereço da plataforma, sem barra no fim. No computador de quem desenvolve é `http://127.0.0.1:8008`; no site publicado, `https://app.suaobraia.com.br`. Se o endereço publicado mudar, troque também os `href` do `index.html`, que valem quando o JavaScript está desligado.
+- `plataformaUrl`: endereço da plataforma, sem barra no fim. No computador de quem desenvolve é `http://127.0.0.1:8008`; no site publicado, `https://plataforma.suaobraia.com.br`. Se o endereço publicado mudar, troque também os `href` do `index.html`, que valem quando o JavaScript está desligado.
 - `google`: veja abaixo.
 
 O `config.js` é público. Não coloque senhas nem chaves secretas nele.
