@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NEXUS · Assinar</title>
-  <meta name="description" content="Assine o NEXUS: escolha o plano e pague a primeira mensalidade no cartão ou no Pix Automático.">
+  <title>Sua Obra IA · Assinar</title>
+  <meta name="description" content="Assine a Sua Obra IA: escolha o plano e pague a primeira mensalidade no cartão ou no Pix Automático.">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="assets/css/nexus.css">
   <link rel="stylesheet" href="assets/css/assinatura.css">
-  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/css/marca.css">
+  <link rel="icon" href="assets/img/simbolo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/simbolo-180.png">
   <script src="assets/js/config.js"></script>
   <script src="assets/js/google.js" defer></script>
   <script src="assets/js/site.js" defer></script>
@@ -19,7 +21,7 @@
 <body>
 <div class="vitrine">
 <header class="vitrine__topo">
-  <a class="marca marca--inversa" href="index.html">NEXUS</a>
+  <a class="marca marca--inversa" href="index.html"><img src="assets/img/simbolo.svg" alt="" width="32" height="32"><span class="marca__nome"><span>Sua</span> Obra <b>IA</b></span></a>
   <nav aria-label="Principal">
     <a href="index.html#planos">Planos</a>
     <a href="assinatura.html">Minha assinatura</a>
@@ -29,7 +31,7 @@
 <main class="faixa">
   <div class="conteudo compra">
     <div class="cartao">
-      <h1>Assinar o NEXUS</h1>
+      <h1>Assinar a Sua Obra IA</h1>
       <ol class="etapas" aria-label="Etapas da assinatura">
         <li aria-current="step">Plano</li>
         <li>Seus dados</li>
@@ -76,7 +78,7 @@
           <label class="campo">CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" required></label>
           <label class="campo">Número do endereço<input name="numero_endereco" maxlength="10" placeholder="S/N"></label>
         </div>
-        <label class="marcar"><input type="checkbox" name="aceite_termos" required> Li e aceito os termos de uso e a política de privacidade do NEXUS.</label>
+        <label class="marcar"><input type="checkbox" name="aceite_termos" required> <span>Li e aceito os <span data-documento="termosUrl">termos de uso</span> e a <span data-documento="privacidadeUrl">política de privacidade</span> da Sua Obra IA.</span></label>
         <div class="aviso aviso--erro" role="alert" tabindex="-1" hidden></div>
         <div class="acoes">
           <button class="botao botao--secundario" type="button" data-voltar="1">Voltar</button>
@@ -92,8 +94,9 @@
 
       <section class="sucesso" data-passo="4" hidden>
         <span class="sucesso__marca" aria-hidden="true">✓</span>
-        <h2 tabindex="-1">Assinatura confirmada</h2>
-        <p>Enviamos a confirmação para <strong data-email></strong>. A equipe NEXUS vai entrar em contato para liberar o ambiente da sua construtora.</p>
+        <h2 tabindex="-1" data-titulo-fim>Assinatura confirmada</h2>
+        <p data-em-analise hidden>A operadora está analisando o pagamento. Não pague de novo: avisaremos por e-mail assim que ele for aprovado.</p>
+        <p data-paga>Enviamos a confirmação para <strong data-email></strong>. Nossa equipe vai entrar em contato para liberar o ambiente da sua construtora.</p>
         <p class="suave">Para ver as faturas, trocar a forma de pagamento ou cancelar, use <a href="assinatura.html">Minha assinatura</a>.</p>
       </section>
     </div>
@@ -110,7 +113,7 @@
 <footer class="vitrine__rodape">
   <div class="conteudo">
     <div>
-      <span class="marca marca--inversa">NEXUS</span>
+      <span class="marca marca--inversa"><img src="assets/img/simbolo.svg" alt="" width="32" height="32"><span class="marca__nome"><span>Sua</span> Obra <b>IA</b></span></span>
       <p>Tecnologia · Pessoas · Futuro</p>
     </div>
     <nav aria-label="Rodapé">

@@ -1,0 +1,44 @@
+/*
+ * A marca Sua Obra IA e os ícones dos módulos. Vem depois de nexus.css, que é a cópia compilada
+ * da plataforma. O símbolo fica em assets/img/simbolo.svg.
+ */
+.marca.marca--inversa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: Sora, Inter, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.marca img {
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 23%;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+.marca__nome span {
+  font-weight: 400;
+}
+.marca b {
+  color: #e3bd6c;
+  font-weight: inherit;
+}
+.icone {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 640px) {
+  .vitrine__topo .marca.marca--inversa {
+    font-size: 17px;
+  }
+  .vitrine__topo .botao {
+    padding-inline: 14px;
+    white-space: nowrap;
+  }
+}

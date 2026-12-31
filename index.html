@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NEXUS · Portal do Cliente</title>
-  <meta name="description" content="Portal do Cliente NEXUS: projeto, obra, gestão da empresa e venda de imóveis no mesmo sistema.">
+  <title>Sua Obra IA · Gestão de obras com inteligência artificial</title>
+  <meta name="description" content="Sua Obra IA: projeto, obra, gestão da empresa e venda de imóveis no mesmo sistema.">
   <!-- Search Console: o google.js insere a meta de verificação quando searchConsole.token é preenchido.
        Se preferir a verificação estática, troque o token abaixo e descomente:
   <meta name="google-site-verification" content="TOKEN"> -->
   <link rel="stylesheet" href="assets/css/nexus.css">
   <link rel="stylesheet" href="assets/css/assinatura.css">
-  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/css/marca.css">
+  <link rel="icon" href="assets/img/simbolo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/simbolo-180.png">
   <script src="assets/js/config.js"></script>
   <script src="assets/js/google.js" defer></script>
   <script src="assets/js/site.js" defer></script>
@@ -21,14 +23,14 @@
 <body>
 <div class="vitrine" id="topo">
 <header class="vitrine__topo">
-  <a class="marca marca--inversa" href="#topo">NEXUS</a>
+  <a class="marca marca--inversa" href="#topo"><img src="assets/img/simbolo.svg" alt="" width="32" height="32"><span class="marca__nome"><span>Sua</span> Obra <b>IA</b></span></a>
   <nav aria-label="Principal">
-<a href="#produtos">Produtos</a>
-<a href="#obras">Conheça nossos produtos</a>
+<a href="#produtos">Módulos</a>
+<a href="#obras">Conheça os módulos</a>
 <a href="#planos">Planos</a>
 </nav>
-  <a class="botao botao--inverso vitrine__equipe" href="http://127.0.0.1:8007/" data-plataforma="/" data-evento="acesso_equipe">Administração</a>
-  <a class="botao botao--destaque" href="http://127.0.0.1:8007/cliente" data-plataforma="/cliente" data-evento="portal_cliente">Portal do Cliente</a>
+  <a class="botao botao--inverso vitrine__equipe" href="https://app.suaobraia.com.br/" data-plataforma="/" data-evento="acesso_equipe">Administração</a>
+  <a class="botao botao--destaque" href="https://app.suaobraia.com.br/cliente" data-plataforma="/cliente" data-evento="portal_cliente">Portal do Cliente</a>
 </header>
 
 <main>
@@ -37,7 +39,7 @@
       <div class="introducao introducao--centro">
         <p class="etiqueta">Plataforma</p>
         <h1>Uma nova tecnologia para a gestão e o desenvolvimento dos seus empreendimentos.</h1>
-        <p class="suave">Cada produto cuida de uma parte do negócio. O primeiro em desenvolvimento é o Matrix, de gestão de obras.</p>
+        <p class="suave">Cada módulo cuida de uma parte do negócio. O primeiro em desenvolvimento é o de Obras.</p>
       </div>
       <div class="predio">
         
@@ -218,19 +220,19 @@
           
           
           <a id="produto-studio" class="cartao recurso produto--studio" href="?produto=studio#obras" data-aba="studio">
-            <span class="recurso__icone" aria-hidden="true">A</span>
+            <span class="recurso__icone" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4l16 16zM8 16v-4l4 4z"/></svg></span>
             <div>
-              <h3>Studio</h3>
-              <p><strong>Arquitetura e projetos</strong></p>
+              <h3>Projetos</h3>
+              <p><strong>Arquitetura e interiores</strong></p>
               <p class="suave">Criação, concepção e desenvolvimento de projetos.</p>
             </div>
           </a>
           
           
           <a id="produto-matrix" class="cartao recurso produto--matrix" href="?produto=matrix#obras" data-aba="matrix">
-            <span class="recurso__icone" aria-hidden="true">▤</span>
+            <span class="recurso__icone" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21V5M5 21h6M3.5 5h17M3.5 5v3.5M8 9.5 12.5 5M17 5v5M14.5 10h5v4h-5z"/></svg></span>
             <div>
-              <h3>Matrix</h3>
+              <h3>Obras</h3>
               <p><strong>Gerenciamento de obras</strong></p>
               <p class="suave">Planejamento, custos, execução e controle de obras.</p>
             </div>
@@ -238,19 +240,19 @@
           
           
           <a id="produto-pulse" class="cartao recurso produto--pulse" href="?produto=pulse#obras" data-aba="pulse">
-            <span class="recurso__icone" aria-hidden="true">∿</span>
+            <span class="recurso__icone" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6"/></svg></span>
             <div>
-              <h3>Pulse</h3>
-              <p><strong>Gestão empresarial</strong></p>
+              <h3>Gestão</h3>
+              <p><strong>Administração da empresa</strong></p>
               <p class="suave">Indicadores, operação e administração da empresa.</p>
             </div>
           </a>
           
           
           <a id="produto-imobi" class="cartao recurso produto--imobi" href="?produto=imobi#obras" data-aba="imobi">
-            <span class="recurso__icone" aria-hidden="true">▣</span>
+            <span class="recurso__icone" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg></span>
             <div>
-              <h3>Imobi</h3>
+              <h3>Imóveis</h3>
               <p><strong>Gestão imobiliária</strong></p>
               <p class="suave">Controle de imóveis, captação, venda e operação.</p>
             </div>
@@ -258,20 +260,20 @@
           
           
           <a id="produto-public" class="cartao recurso produto--public" href="?produto=public#obras" data-aba="public">
-            <span class="recurso__icone" aria-hidden="true">⚖︎</span>
+            <span class="recurso__icone" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5zM6 9v8M10 9v8M14 9v8M18 9v8M3.5 20h17"/></svg></span>
             <div>
-              <h3>Public</h3>
-              <p><strong>Obras públicas</strong></p>
+              <h3>Obras Públicas</h3>
+              <p><strong>Contratos e medições</strong></p>
               <p class="suave">Gestão de contratos, medições e rotinas públicas.</p>
             </div>
           </a>
           
           
           <a id="produto-capital" class="cartao recurso produto--capital" href="?produto=capital#obras" data-aba="capital">
-            <span class="recurso__icone" aria-hidden="true">🏛︎</span>
+            <span class="recurso__icone" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 5.5-5.5 4 3L20 6M15 6h5v5M4 20h16"/></svg></span>
             <div>
-              <h3>Capital</h3>
-              <p><strong>Investimentos</strong></p>
+              <h3>Investimentos</h3>
+              <p><strong>Viabilidade e captação</strong></p>
               <p class="suave">Análise de viabilidade, capital e investimentos.</p>
             </div>
           </a>
@@ -288,125 +290,125 @@
 
 <section id="obras" class="vp">
   <fieldset class="vp__abas">
-    <legend class="sr-only">Escolha um produto NEXUS</legend>
+    <legend class="sr-only">Escolha um módulo</legend>
     
     <input class="sr-only" type="radio" name="produto" id="aba-matrix" checked>
-    <label for="aba-matrix">Matrix</label>
+    <label for="aba-matrix">Obras</label>
     <div class="vp__painel">
       <div class="vp__topo">
         <p class="vp__setor">Gestão de obras</p>
         <h2>Da necessidade na obra até o pagamento</h2>
-        <p>No NEXUS Matrix, cada área continua o trabalho da anterior.</p>
+        <p>No módulo Obras, cada área continua o trabalho da anterior.</p>
       </div>
       <div class="vp__cartao">
         <h3>O que é</h3>
-        <p>Envie a pasta do empreendimento e o Matrix monta o cadastro, o planejamento e as compras a partir dos documentos. Solicitação, cotação, pedido, recebimento e pagamento ficam ligados, e tudo o que a IA preencher fica marcado para você conferir.</p>
+        <p>Envie a pasta do empreendimento e o módulo Obras monta o cadastro, o planejamento e as compras a partir dos documentos. Solicitação, cotação, pedido, recebimento e pagamento ficam ligados, e tudo o que a IA preencher fica marcado para você conferir.</p>
         <h3>Para quem é</h3>
         <ul><li>Construtoras e incorporadoras de pequeno e médio porte</li><li>Engenheiros responsáveis por uma ou mais obras</li><li>Empresas que hoje controlam a obra em planilhas</li></ul>
-        <a href="http://127.0.0.1:8007/matrix" data-plataforma="/matrix" data-evento="produto_matrix">Conhecer o Matrix</a>
+        <a href="https://app.suaobraia.com.br/matrix" data-plataforma="/matrix" data-evento="produto_matrix">Conhecer o módulo Obras</a>
       </div>
       <div class="vp__video">
-        <p>Vídeo do Matrix em breve</p>
+        <p>Vídeo do módulo Obras em breve</p>
       </div>
     </div>
     
     <input class="sr-only" type="radio" name="produto" id="aba-studio">
-    <label for="aba-studio">Studio</label>
+    <label for="aba-studio">Projetos</label>
     <div class="vp__painel">
       <div class="vp__topo">
         <p class="vp__setor">Arquitetura e projetos</p>
         <h2>Do briefing à entrega do projeto</h2>
-        <p>O NEXUS Studio organiza o trabalho do escritório de projeto.</p>
+        <p>O módulo Projetos organiza o trabalho do escritório de projeto.</p>
       </div>
       <div class="vp__cartao">
         <h3>O que é</h3>
         <p>Acompanhe cada projeto por etapa, com prazos, revisões e arquivos no mesmo lugar. A apresentação para o cliente sai pronta a partir do que já foi registrado.</p>
         <h3>Para quem é</h3>
         <ul><li>Escritórios de arquitetura e interiores</li><li>Projetistas e engenheiros de projeto</li><li>Profissionais autônomos da área</li></ul>
-        <a href="http://127.0.0.1:8007/studio" data-plataforma="/studio" data-evento="produto_studio">Conhecer o Studio</a>
+        <a href="https://app.suaobraia.com.br/studio" data-plataforma="/studio" data-evento="produto_studio">Conhecer o módulo Projetos</a>
       </div>
       <div class="vp__video">
-        <p>Vídeo do Studio em breve</p>
+        <p>Vídeo do módulo Projetos em breve</p>
       </div>
     </div>
     
     <input class="sr-only" type="radio" name="produto" id="aba-pulse">
-    <label for="aba-pulse">Pulse</label>
+    <label for="aba-pulse">Gestão</label>
     <div class="vp__painel">
       <div class="vp__topo">
         <p class="vp__setor">Gestão empresarial</p>
         <h2>A empresa inteira num só painel</h2>
-        <p>O NEXUS Pulse cuida da gestão administrativa e financeira.</p>
+        <p>O módulo Gestão cuida da gestão administrativa e financeira.</p>
       </div>
       <div class="vp__cartao">
         <h3>O que é</h3>
         <p>Organograma, cargos e salários, centros de custo e resultado projetado ficam ligados. Você vê o ponto de equilíbrio e planeja contratações com base nos números da empresa.</p>
         <h3>Para quem é</h3>
         <ul><li>Pequenas e médias empresas</li><li>Microempreendedores que emitem notas de serviço</li><li>Gestores que preparam números para investidores</li></ul>
-        <a href="http://127.0.0.1:8007/pulse" data-plataforma="/pulse" data-evento="produto_pulse">Conhecer o Pulse</a>
+        <a href="https://app.suaobraia.com.br/pulse" data-plataforma="/pulse" data-evento="produto_pulse">Conhecer o módulo Gestão</a>
       </div>
       <div class="vp__video">
-        <p>Vídeo do Pulse em breve</p>
+        <p>Vídeo do módulo Gestão em breve</p>
       </div>
     </div>
     
     <input class="sr-only" type="radio" name="produto" id="aba-imobi">
-    <label for="aba-imobi">Imobi</label>
+    <label for="aba-imobi">Imóveis</label>
     <div class="vp__painel">
       <div class="vp__topo">
         <p class="vp__setor">Gestão imobiliária</p>
         <h2>Seus imóveis sob controle, onde estiverem</h2>
-        <p>O NEXUS Imobi conecta proprietários e imobiliárias.</p>
+        <p>O módulo Imóveis conecta proprietários e imobiliárias.</p>
       </div>
       <div class="vp__cartao">
         <h3>O que é</h3>
         <p>O proprietário acompanha aluguéis, contratos e manutenções de todos os imóveis e dá acesso ao corretor ou à imobiliária de cada cidade.</p>
         <h3>Para quem é</h3>
         <ul><li>Proprietários com imóveis em várias cidades</li><li>Imobiliárias e corretores</li><li>Administradoras de locação</li></ul>
-        <a href="http://127.0.0.1:8007/imobi" data-plataforma="/imobi" data-evento="produto_imobi">Conhecer o Imobi</a>
+        <a href="https://app.suaobraia.com.br/imobi" data-plataforma="/imobi" data-evento="produto_imobi">Conhecer o módulo Imóveis</a>
       </div>
       <div class="vp__video">
-        <p>Vídeo do Imobi em breve</p>
+        <p>Vídeo do módulo Imóveis em breve</p>
       </div>
     </div>
     
     <input class="sr-only" type="radio" name="produto" id="aba-public">
-    <label for="aba-public">Public</label>
+    <label for="aba-public">Obras Públicas</label>
     <div class="vp__painel">
       <div class="vp__topo">
         <p class="vp__setor">Obras públicas</p>
         <h2>O ciclo da obra pública do início ao fim</h2>
-        <p>O NEXUS Public segue as etapas da obra pública, da viabilidade à operação.</p>
+        <p>O módulo Obras Públicas segue as etapas da obra pública, da viabilidade à operação.</p>
       </div>
       <div class="vp__cartao">
         <h3>O que é</h3>
         <p>Planejamento, orçamento com referências oficiais, medições e documentação organizados nas etapas da obra pública, prontos para fiscalização.</p>
         <h3>Para quem é</h3>
         <ul><li>Construtoras que executam obras públicas</li><li>Equipes de orçamento e licitação</li><li>Gestores de contratos públicos</li></ul>
-        <a href="http://127.0.0.1:8007/public" data-plataforma="/public" data-evento="produto_public">Conhecer o Public</a>
+        <a href="https://app.suaobraia.com.br/public" data-plataforma="/public" data-evento="produto_public">Conhecer o módulo Obras Públicas</a>
       </div>
       <div class="vp__video">
-        <p>Vídeo do Public em breve</p>
+        <p>Vídeo do módulo Obras Públicas em breve</p>
       </div>
     </div>
     
     <input class="sr-only" type="radio" name="produto" id="aba-capital">
-    <label for="aba-capital">Capital</label>
+    <label for="aba-capital">Investimentos</label>
     <div class="vp__painel">
       <div class="vp__topo">
         <p class="vp__setor">Investimentos · em desenvolvimento</p>
         <h2>Viabilidade e capital do empreendimento, antes da primeira estaca</h2>
-        <p>O NEXUS Capital vai ligar o estudo de viabilidade, a captação e a prestação de contas.</p>
+        <p>O módulo Investimentos vai ligar o estudo de viabilidade, a captação e a prestação de contas.</p>
       </div>
       <div class="vp__cartao">
         <h3>O que é</h3>
-        <p>O Capital vai analisar a viabilidade, organizar a captação de recursos e prestar contas ao investidor com os dados reais das obras do Matrix.</p>
+        <p>O módulo Investimentos vai analisar a viabilidade, organizar a captação de recursos e prestar contas ao investidor com os dados reais do módulo Obras.</p>
         <h3>Para quem é</h3>
         <ul><li>Incorporadores</li><li>Sócios de empreendimentos</li><li>Investidores</li></ul>
-        <a href="http://127.0.0.1:8007/capital" data-plataforma="/capital" data-evento="produto_capital">Conhecer o Capital</a>
+        <a href="https://app.suaobraia.com.br/capital" data-plataforma="/capital" data-evento="produto_capital">Conhecer o módulo Investimentos</a>
       </div>
       <div class="vp__video">
-        <p>Vídeo do Capital em breve</p>
+        <p>Vídeo do módulo Investimentos em breve</p>
       </div>
     </div>
     
@@ -432,14 +434,14 @@
           <h3>Básico + módulos</h3>
           <p class="suave">Para acrescentar só as áreas de que você precisa.</p>
           <p class="plano__preco" data-preco="modulos"></p>
-          <ul><li>Tudo do Básico</li><li>Um ou mais módulos: Planejamento, Obras avançado, Comercial avançado ou Jurídico</li></ul>
+          <ul><li>Tudo do Básico</li><li>Um ou mais módulos: Planejamento, Equipes e Medições, Propostas e Relatórios ou Jurídico</li></ul>
           <a class="botao botao--secundario" href="assinar.html?plano=modulos" data-evento="assinar_modulos">Montar o plano</a>
         </article>
         <article class="cartao plano plano--destaque">
           <h3>Completo</h3>
           <p class="suave">Para integrar todas as áreas da gestão de obras.</p>
           <p class="plano__preco" data-preco="completo"></p>
-          <ul><li>Tudo do Básico</li><li>Planejamento</li><li>Obras avançado</li><li>Comercial avançado</li><li>Jurídico</li></ul>
+          <ul><li>Tudo do Básico</li><li>Planejamento</li><li>Equipes e Medições</li><li>Propostas e Relatórios</li><li>Jurídico</li></ul>
           <a class="botao" href="assinar.html?plano=completo" data-evento="assinar_completo">Assinar o Completo</a>
         </article>
       </div>
@@ -450,9 +452,9 @@
     <div class="conteudo chamada">
       <div>
         <h2>Já escolheu o seu plano?</h2>
-        <p>Assine pelo site: a 1ª mensalidade é paga na hora, no cartão ou no Pix, e a equipe NEXUS libera o ambiente da sua construtora.</p>
+        <p>Assine pelo site: a 1ª mensalidade é paga na hora, no cartão ou no Pix, e nossa equipe libera o ambiente da sua construtora.</p>
       </div>
-      <a class="botao" href="assinar.html" data-evento="assinar">Assinar o NEXUS</a>
+      <a class="botao" href="assinar.html" data-evento="assinar">Assinar a Sua Obra IA</a>
     </div>
   </section>
 </main>
@@ -460,15 +462,15 @@
 <footer class="vitrine__rodape">
   <div class="conteudo">
     <div>
-      <span class="marca marca--inversa">NEXUS</span>
+      <span class="marca marca--inversa"><img src="assets/img/simbolo.svg" alt="" width="32" height="32"><span class="marca__nome"><span>Sua</span> Obra <b>IA</b></span></span>
       <p>Tecnologia · Pessoas · Futuro</p>
     </div>
     <nav aria-label="Rodapé">
-<a href="#produtos">Produtos</a>
-<a href="#obras">Conheça nossos produtos</a>
+<a href="#produtos">Módulos</a>
+<a href="#obras">Conheça os módulos</a>
 <a href="#planos">Planos</a>
 <a href="assinatura.html" data-evento="minha_assinatura">Minha assinatura</a>
-<a href="http://127.0.0.1:8007/" data-plataforma="/" data-evento="acesso_equipe">Acesso da equipe</a></nav>
+<a href="https://app.suaobraia.com.br/" data-plataforma="/" data-evento="acesso_equipe">Acesso da equipe</a></nav>
   </div>
 </footer>
 <div class="cores"></div>

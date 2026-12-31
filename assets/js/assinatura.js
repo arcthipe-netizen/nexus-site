@@ -51,7 +51,23 @@
     return situacao.modulos.length ? nome + ": " + situacao.modulos.join(", ") : nome;
   }
 
+  function emAnalise(situacao) {
+    return (
+      situacao.situacao === "aguardando" &&
+      situacao.forma_pagamento === "cartao" &&
+      situacao.faturas.some(function (fatura) {
+        return fatura.situacao === "enviada";
+      })
+    );
+  }
+
   function alertaDe(situacao) {
+    if (emAnalise(situacao)) {
+      return "A operadora está analisando o pagamento. Não pague de novo: avisaremos por e-mail quando ele for aprovado.";
+    }
+    if (situacao.situacao === "ativa" && !situacao.forma_pagamento && situacao.pix_situacao !== "CREATED" && !situacao.carencia_ate) {
+      return "Cadastre uma forma de pagamento para as próximas mensalidades.";
+    }
     if (situacao.situacao === "aguardando") {
       return "A 1ª mensalidade ainda não foi paga. Escolha a forma de pagamento para concluir a assinatura.";
     }
@@ -59,7 +75,10 @@
       return "Assinatura suspensa por falta de pagamento. Em aberto: " + api.emReais(situacao.valor_em_aberto) + ".";
     }
     if (situacao.situacao === "cancelada") {
-      return "Assinatura cancelada. Não haverá novas cobranças.";
+      return (
+        "Assinatura cancelada. Não haverá novas cobranças." +
+        (situacao.acesso_ate ? " O acesso vale até " + api.data(situacao.acesso_ate) + "." : "")
+      );
     }
     if (situacao.carencia_ate) {
       return (
@@ -95,8 +114,8 @@
     document.querySelector("[data-cancelar]").hidden = !ativa;
 
     mostrarFaturas(situacao.faturas);
-    if (situacao.situacao === "aguardando") abrirPagamento(situacao);
-    else if (!ativa) fecharPagamento();
+    if (situacao.situacao === "aguardando" && !emAnalise(situacao)) abrirPagamento(situacao);
+    else if (!ativa || emAnalise(situacao)) fecharPagamento();
   }
 
   function mostrarFaturas(faturas) {
@@ -151,6 +170,7 @@
       },
       textoPagar: textoPagar,
       instrucaoPix: instrucaoPix,
+      pix: situacao.pix_disponivel,
       pixPronto: function (nova) {
         return compra ? nova.situacao === "ativa" : nova.forma_pagamento === "pix" && nova.pix_situacao === "ACTIVE";
       },

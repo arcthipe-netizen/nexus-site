@@ -1,11 +1,18 @@
 /*
- * Configuração do site NEXUS. Único arquivo a editar por ambiente.
+ * Configuração do site Sua Obra IA. Único arquivo a editar por ambiente.
  * Não coloque senhas nem chaves secretas aqui: este arquivo é público.
  */
+var NEXUS_LOCAL = ["", "localhost", "127.0.0.1"].includes(location.hostname);
+
 window.NEXUS_CONFIG = Object.freeze({
   // Endereço da plataforma (login da equipe em "/", Portal do Cliente em "/cliente").
-  // Em produção, troque pelo domínio real, sem barra no fim.
-  plataformaUrl: "http://127.0.0.1:8007",
+  // Sem barra no fim. O primeiro vale no computador de quem desenvolve; o segundo, no site publicado.
+  plataformaUrl: NEXUS_LOCAL ? "http://127.0.0.1:8008" : "https://app.suaobraia.com.br",
+
+  // Endereços dos documentos que o assinante aceita na compra. Vazio: o texto aparece sem link.
+  // Preencha os dois antes de vender em produção.
+  termosUrl: "",
+  privacidadeUrl: "",
 
   // Ferramentas do Google: preparadas, mas desligadas.
   // Nada do Google é carregado enquanto "ativo" for false ou o id estiver vazio.

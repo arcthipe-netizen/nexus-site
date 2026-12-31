@@ -1,6 +1,6 @@
 /*
  * Preços dos planos na home. Os textos dos planos estão no HTML; os valores vêm da plataforma,
- * que a equipe NEXUS edita. Sem resposta, os cartões ficam sem preço e continuam levando à compra.
+ * que a equipe edita. Sem resposta, os cartões ficam sem preço e continuam levando à compra.
  */
 (function () {
   "use strict";

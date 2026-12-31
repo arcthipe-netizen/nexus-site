@@ -30,7 +30,7 @@
     '<label class="campo">CEP do titular<input name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9"></label>' +
     '<label class="campo">Número do endereço<input name="numero_endereco" maxlength="10"></label>' +
     "</div>" +
-    '<p class="suave"><small>Os dados do cartão vão direto ao Asaas, o processador de pagamentos, e nunca são gravados no NEXUS.</small></p>' +
+    '<p class="suave"><small>Os dados do cartão são enviados com segurança ao Asaas, o processador de pagamentos, e nunca são gravados por nós.</small></p>' +
     '<div class="aviso aviso--erro" role="alert" tabindex="-1" hidden></div>' +
     '<div class="acoes"><button class="botao" type="submit" data-pagar></button></div>' +
     "</form>" +
@@ -59,6 +59,7 @@
   /**
    * Monta o bloco em `raiz`.
    * opcoes.token(): token de acesso; opcoes.valor: texto do botão de pagar (ex.: "R$ 490,00");
+   * opcoes.pix: falso quando só o cartão está disponível;
    * opcoes.instrucaoPix: o que o QR faz; opcoes.pixPronto(situacao): o banco confirmou?;
    * opcoes.aoConcluir(situacao): chamado com a situação nova da assinatura.
    */
@@ -70,6 +71,7 @@
     var esperaPix = null;
 
     botaoPagar.textContent = opcoes.textoPagar;
+    raiz.querySelector(".escolhas").hidden = opcoes.pix === false;
     pix.querySelector("[data-pix-instrucao]").innerHTML = opcoes.instrucaoPix;
 
     raiz.querySelectorAll('input[name="forma"]').forEach(function (opcao) {

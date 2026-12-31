@@ -1,6 +1,6 @@
 # site-nexus
 
-Site público do NEXUS, com a página de apresentação dos produtos. Usa só HTML, CSS e JavaScript: sem framework, sem Node e sem build.
+Site público da Sua Obra IA, com a página de apresentação dos produtos. Usa só HTML, CSS e JavaScript: sem framework, sem Node e sem build.
 
 O site não tem login. Os únicos formulários são os da assinatura (`assinar.html` e `assinatura.html`), que conversam com a API da plataforma. Os botões levam para a plataforma (`nexus-plataforma`):
 
@@ -20,8 +20,10 @@ assinar.html            compra: plano → seus dados → pagamento → pronto
 assinatura.html         "Minha assinatura": faturas, troca da forma de pagamento e cancelamento
 assets/css/nexus.css    cópia do CSS compilado da plataforma (app/web/static/css/nexus.css)
 assets/css/assinatura.css  arranjos das páginas de assinatura (usa os tokens do nexus.css)
+assets/css/marca.css    marca Sua Obra IA e ícones dos módulos (não vem da plataforma)
+assets/img/             símbolo da marca (cópia de app/web/static/img da plataforma)
 assets/fontes/          Inter e Sora, com as licenças
-assets/js/config.js     endereço da plataforma e configuração do Google
+assets/js/config.js     endereço da plataforma, termos, privacidade e configuração do Google
 assets/js/google.js     motores de conexão com o Google (desligados)
 assets/js/site.js       aplica o endereço da plataforma e mede os cliques
 assets/js/vitrine.js    abas dos produtos (cópia do vitrine.js compilado da plataforma)
@@ -54,7 +56,7 @@ Abra http://127.0.0.1:8090. O `index.html` também abre direto do disco.
 
 Toda a configuração fica em `assets/js/config.js`:
 
-- `plataformaUrl`: endereço da plataforma, sem barra no fim. O padrão é `http://127.0.0.1:8007`. Em produção, troque também os `href` do `index.html`, que valem quando o JavaScript está desligado.
+- `plataformaUrl`: endereço da plataforma, sem barra no fim. No computador de quem desenvolve é `http://127.0.0.1:8008`; no site publicado, `https://app.suaobraia.com.br`. Se o endereço publicado mudar, troque também os `href` do `index.html`, que valem quando o JavaScript está desligado.
 - `google`: veja abaixo.
 
 O `config.js` é público. Não coloque senhas nem chaves secretas nele.

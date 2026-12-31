@@ -1,5 +1,5 @@
 /*
- * Compra do NEXUS: plano → dados → pagamento → pronto. Os preços vêm da plataforma; o valor
+ * Compra da assinatura: plano → dados → pagamento → pronto. Os preços vêm da plataforma; o valor
  * cobrado é sempre o que a plataforma calcula, nunca o desta página.
  */
 (function () {
@@ -216,14 +216,36 @@
       pixPronto: function (situacao) {
         return situacao.situacao === "ativa";
       },
-      aoConcluir: function () {
+      pix: catalogo.pix,
+      aoConcluir: function (situacao) {
         document.querySelector("[data-email]").textContent = email;
+        var paga = situacao.situacao === "ativa";
+        document.querySelector("[data-paga]").hidden = !paga;
+        document.querySelector("[data-em-analise]").hidden = paga;
+        document.querySelector("[data-titulo-fim]").textContent = paga ? "Assinatura confirmada" : "Pagamento em análise";
+        document.querySelector(".sucesso__marca").textContent = paga ? "✓" : "…";
         irPara(4);
+        if (!paga) return;
         if (window.NexusGoogle) window.NexusGoogle.evento("assinatura_paga", {});
       },
     });
   }
 
+  /** Liga os textos do aceite aos documentos, quando o endereço está em config.js. */
+  function ligarDocumentos() {
+    document.querySelectorAll("[data-documento]").forEach(function (texto) {
+      var endereco = (window.NEXUS_CONFIG || {})[texto.getAttribute("data-documento")];
+      if (!endereco || !/^(https?:\/\/|[\w./-]+$)/.test(endereco)) return;
+      var link = document.createElement("a");
+      link.href = endereco;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = texto.textContent;
+      texto.replaceChildren(link);
+    });
+  }
+
+  ligarDocumentos();
   api
     .planos()
     .then(function (resposta) {
